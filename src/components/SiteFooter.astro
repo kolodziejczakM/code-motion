@@ -8,21 +8,47 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = copy[locale];
-const contacts = [
+// Brand icons from Tabler Icons, licensed under MIT (see public/licenses/tabler-license.txt).
+const profiles = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/towerlady",
-    label: "Facebook - Tower Lady Pictures",
-  },
-  {
-    name: "WhatsApp",
-    href: "https://wa.me/48576142399",
-    label: "WhatsApp - Marcin Kołodziejczak",
+    paths: ["M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"],
   },
   {
     name: "YouTube",
     href: "https://www.youtube.com/@towerlady",
-    label: "YouTube - Tower Lady Pictures",
+    paths: [
+      "M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8",
+      "M10 9l5 3l-5 3l0 -6",
+    ],
+  },
+  {
+    name: "X",
+    href: "https://x.com/towerladyfilms",
+    paths: [
+      "M4 4l11.733 16h4.267l-11.733 -16l-4.267 0",
+      "M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772",
+    ],
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/towerladypictures/",
+    paths: [
+      "M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10",
+      "M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0",
+      "M17 7v.01",
+    ],
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@tower.lady.pictures",
+    paths: ["M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917"],
+  },
+  {
+    name: "Threads",
+    href: "https://www.threads.com/@towerladypictures",
+    paths: ["M19 7.5c-1.333 -3 -3.667 -4.5 -7 -4.5c-5 0 -8 2.5 -8 9s3.5 9 8 9s7 -3 7 -5s-1 -5 -7 -5c-2.5 0 -3 1.25 -3 2.5c0 1.5 1 2.5 2.5 2.5c2.5 0 3.5 -1.5 3.5 -5s-2 -4 -3 -4s-1.833 .333 -2.5 1"],
   },
 ];
 ---
@@ -32,29 +58,18 @@ const contacts = [
     <a class="footer-home" href={hrefFor(locale, "home")} aria-label={t.homeLabel}>Tower Lady Pictures</a>
     <nav class="footer-contact" aria-label={t.footer.contact}>
       <ul class="footer-socials" role="list">
-        {contacts.map(contact => (
-          <li>
-            <ExternalLink locale={locale} class="footer-social-link" indicator="corner" href={contact.href} aria-label={contact.label} title={contact.label}>
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                {contact.name === "Facebook" && (
-                  <path d="M14 21v-8h3l.5-4H14V7c0-1 .5-1.5 1.7-1.5H18V2.2L15.1 2C12 2 10 3.9 10 7v2H7v4h3v8Z" fill="currentColor" />
-                )}
-                {contact.name === "YouTube" && (
-                  <>
-                    <rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-                    <path d="m10 9 5 3-5 3Z" fill="currentColor" />
-                  </>
-                )}
-                {contact.name === "WhatsApp" && (
-                  <>
-                    <path d="M4 17.5 2.5 22 7 20.5a9 9 0 1 0-3-3Z" fill="none" stroke="currentColor" stroke-width="1.5" />
-                    <path d="m8 7 2 3-1 1c1 2 2 3 4 3l1-1 3 2c-1 4-6 2-8 0S4 8 8 7Z" fill="currentColor" />
-                  </>
-                )}
-              </svg>
-            </ExternalLink>
-          </li>
-        ))}
+        {profiles.map(({ name, href, paths }) => {
+          const label = `${name} - Tower Lady Pictures`;
+          return (
+            <li>
+              <ExternalLink locale={locale} class="footer-social-link" indicator="corner" href={href} aria-label={label} title={label}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  {paths.map(path => <path d={path} />)}
+                </svg>
+              </ExternalLink>
+            </li>
+          );
+        })}
       </ul>
     </nav>
     <a class="footer-top" href="#top">
@@ -82,8 +97,8 @@ const contacts = [
   .footer-home { justify-self: start; }
   .footer-contact { justify-self: center; }
   .footer-socials {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(6, auto);
     gap: .625rem;
     list-style: none;
     margin: 0;
@@ -118,5 +133,8 @@ const contacts = [
   @media (max-width: 620px) {
     .footer-content { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
     .footer-home, .footer-contact, .footer-top { justify-self: center; }
+  }
+  @media (max-width: 380px) {
+    .footer-socials { grid-template-columns: repeat(3, auto); }
   }
 </style>

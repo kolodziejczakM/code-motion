@@ -2,6 +2,7 @@ export const aboutStory = {
   pl: {
     origin: "Nasze korzenie sięgają Szamotuł - rodzinnego miasta Marcina, w którym zaczęła się jego pasja do kina. Stamtąd pochodzi również nazwa studia, inspirowana legendą o Halszce uwięzionej w baszcie.",
     filmTitles: {
+      "owl-creek": "Owl Creek",
       "saturday-cleaning": "Saturday Cleaning",
       akabei: "Akabei",
       boundless: "W zasadzie bez granic",
@@ -46,6 +47,10 @@ export const aboutStory = {
         {
           filmId: null,
           parts: ["W 2026 roku CODE-MOTION zmieniło nazwę na Tower Lady Pictures. Śledzimy rozwój AI i analizujemy możliwości, które otwiera przed kinem. W wielu obszarach widzimy początek rewolucji, która zmieni sposób przygotowania, realizacji i montażu naszych filmów. Chcemy poszerzyć możliwości naszej małej ekipy, łącząc pracę z aktorami z nowymi metodami tworzenia obrazu i dźwięku. Nowa nazwa wyznacza początek tej przemiany: przebudowujemy nasz warsztat, żeby móc swobodniej realizować własne historie."],
+        },
+        {
+          filmId: "owl-creek",
+          parts: ["W ramach eksperymentu stworzyliśmy „Owl Creek” od zera z pomocą sztucznej inteligencji, bez udziału aktorów. Przy tym filmie poznaliśmy mocne strony i ograniczenia AI. To doświadczenie wykorzystamy w produkcjach hybrydowych, w których będziemy pracować z aktorami na planie, a AI pomoże nam poprawić jakość efektów wizualnych (VFX)."],
         },
       ],
     },
@@ -125,6 +130,7 @@ export const aboutStory = {
   en: {
     origin: "Our roots are in Szamotuły, Poland - Marcin’s hometown, where his passion for cinema began. The studio takes its name from a local legend about Halszka, a woman imprisoned in a tower.",
     filmTitles: {
+      "owl-creek": "Owl Creek",
       "saturday-cleaning": "Saturday Cleaning",
       akabei: "Akabei",
       boundless: "Boundless, actually",
@@ -169,6 +175,10 @@ export const aboutStory = {
         {
           filmId: null,
           parts: ["In 2026, CODE-MOTION became Tower Lady Pictures. We follow developments in AI and explore the possibilities they open up for cinema. Across many areas of filmmaking, we see the beginnings of a revolution that will change how we prepare, shoot and edit our films. We want to expand what our small crew can achieve by combining work with actors with new ways of creating images and sound. Our new name marks the start of that transformation: reshaping our craft to give us greater freedom to tell our own stories."],
+        },
+        {
+          filmId: "owl-creek",
+          parts: ["As an experiment, we made Owl Creek from scratch using AI, without a cast. The project showed us where AI works well and where it has limits. We’ll use what we learned on hybrid productions, working with actors on set and using AI to improve our visual effects (VFX)."],
         },
       ],
     },
