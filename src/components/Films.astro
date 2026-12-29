@@ -1,6 +1,7 @@
 ---
 import { copy, type Locale } from "../content";
 import { saturdayArtwork, films, playIcon } from "../films";
+import owlCreekHero from "../assets/films/owl-creek-hero.webp";
 import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
@@ -9,20 +10,21 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = copy[locale].films;
-const [featured, akabei, saturday] = films;
+const [featured, boundless, akabei, saturday] = films;
 const more = [
-  { ...akabei, description: t.akabei, approximate: false },
-  { ...saturday, description: t.saturdayCleaning, approximate: true },
+  { ...boundless, description: t.boundless, genre: t.absurd, approximate: false },
+  { ...akabei, description: t.akabei, genre: t.darkDrama, approximate: false },
+  { ...saturday, description: t.saturdayCleaning, genre: t.darkDrama, approximate: true },
 ];
 ---
 
 <main id="main">
   <section id={featured.id} class="featured" aria-labelledby="featured-title">
-    <img class="featured-still" src={featured.image} width="1280" height="720" alt="" />
+    <img class="featured-still" src={owlCreekHero.src} width={owlCreekHero.width} height={owlCreekHero.height} alt="" fetchpriority="high" />
     <div class="featured-copy wrap">
-      <h1 id="featured-title">Boundless,<br /> actually</h1>
+      <h1 id="featured-title">{featured.title}</h1>
       <p class="film-meta">
-        {featured.year} · Thriller / {t.absurd} · <time datetime={featured.isoDuration}>{featured.duration}</time>
+        {featured.year} · {t.owlCreek}
       </p>
       <ExternalLink locale={locale} class="button" indicator="corner" href={featured.url} aria-label={t.watchOnYouTube(featured.title)}>
         <img src={playIcon} width="22" height="22" alt="" />
@@ -33,7 +35,7 @@ const more = [
 
   <section class="more-films wrap" aria-labelledby="more-short-films">
     <h2 id="more-short-films" class="section-heading">{t.more}</h2>
-    <div class="film-grid film-grid-pair">
+    <div class="film-grid">
       {more.map((film) => (
         <article id={film.id} class="film-entry">
           <h3>
@@ -51,7 +53,7 @@ const more = [
             </ExternalLink>
           </h3>
           <p class="film-meta">
-            {film.year} · Thriller / {t.darkDrama} · {film.approximate ? `${t.approximate} ` : ""}
+            {film.year} · Thriller / {film.genre} · {film.approximate ? `${t.approximate} ` : ""}
             <time datetime={film.isoDuration}>{film.duration}</time>
           </p>
           <p class="film-description">{film.description}</p>

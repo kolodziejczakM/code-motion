@@ -1,11 +1,19 @@
 import boundlessStill from "../prototypes/tower-lady/assets/boundless.jpg?url";
 import akabeiStill from "../prototypes/tower-lady/assets/akabei.jpg?url";
+import owlCreekStill from "./assets/films/owl-creek-still.webp?url";
 
 export { default as brandMark } from "../prototypes/tower-lady/assets/brand-mark.webp?url";
 export { default as saturdayArtwork } from "../prototypes/tower-lady/assets/saturday-cleaning-still.webp?url";
 export { default as playIcon } from "../prototypes/tower-lady/assets/player-play.svg?url";
 
 export const films = [
+  {
+    id: "owl-creek",
+    title: "Owl Creek",
+    year: 2026,
+    url: "https://www.youtube.com/watch?v=xX8FsafMKS4",
+    image: owlCreekStill,
+  },
   {
     id: "boundless",
     title: "Boundless, actually",
